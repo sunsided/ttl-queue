@@ -1,6 +1,7 @@
 //! [`TokioClock`]: a [`MonotonicClock`] over [`tokio::time::Instant`].
 
 use timebridge::{ExactDuration, MonotonicClock};
+use timebridge_clock::SystemClock;
 use tokio::time::Instant;
 
 /// A monotonic clock backed by [`tokio::time::Instant`].
@@ -18,24 +19,8 @@ impl MonotonicClock for TokioClock {
     }
 
     fn duration_between(&self, start: Instant, end: Instant) -> ExactDuration {
-        match end.checked_duration_since(start) {
-            Some(forward) => exact(forward),
-            None => exact(start.duration_since(end))
-                .checked_neg()
-                .expect("a positive ExactDuration always negates"),
-        }
+        SystemClock.duration_between(start.into_std(), end.into_std())
     }
-}
-
-/// Converts a clock interval into an [`ExactDuration`].
-///
-/// # Panics
-///
-/// Panics if the interval exceeds `i64::MAX` seconds, which no real clock reaches.
-fn exact(duration: std::time::Duration) -> ExactDuration {
-    duration
-        .try_into()
-        .expect("clock intervals never exceed i64::MAX seconds")
 }
 
 #[cfg(test)]
