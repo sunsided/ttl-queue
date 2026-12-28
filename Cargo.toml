@@ -11,6 +11,9 @@ edition = "2024"
 rust-version = "1.88"
 license = "EUPL-1.2"
 
+[package.metadata.docs.rs]
+all-features = true
+
 [features]
 tokio = ["dep:tokio"]
 

@@ -10,6 +10,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Re-exported `ExactDuration`, so custom clocks can be written without depending on
   `timebridge` directly.
 
+### Changed
+
+- docs.rs builds with all features, so `TokioClock` is documented there.
+
 ## [0.3.1] - 2026-11-28
 
 ### Changed
