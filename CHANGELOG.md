@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Re-exported `ExactDuration`, so custom clocks can be written without depending on
+  `timebridge` directly.
+
 ## [0.3.1] - 2026-11-28
 
 ### Changed

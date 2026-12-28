@@ -5,7 +5,7 @@ use std::collections::VecDeque;
 use std::collections::vec_deque;
 use std::time::Duration;
 
-pub use timebridge::MonotonicClock;
+pub use timebridge::{ExactDuration, MonotonicClock};
 pub use timebridge_clock::SystemClock;
 
 #[cfg(feature = "tokio")]
