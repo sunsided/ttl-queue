@@ -14,6 +14,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - docs.rs builds with all features, so `TokioClock` is documented there.
 
+### Fixed
+
+- The `Duration::MAX` benchmarks no longer grow the queue without bound.
+
 ## [0.3.1] - 2026-11-28
 
 ### Changed

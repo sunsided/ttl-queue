@@ -4,17 +4,19 @@ use std::time::Duration;
 use ttl_queue::TtlQueue;
 
 pub fn criterion_benchmark(c: &mut Criterion) {
-    c.bench_function("push_back (Duration::MAX)", |b| {
+    c.bench_function("push_back and pop_front (Duration::MAX)", |b| {
         let mut queue = TtlQueue::new(Duration::MAX);
         b.iter(|| {
             queue.push_back(black_box(10));
+            black_box(queue.pop_front());
         });
     });
 
-    c.bench_function("refresh_and_push_back (Duration::MAX)", |b| {
+    c.bench_function("refresh_and_push_back and pop_front (Duration::MAX)", |b| {
         let mut queue = TtlQueue::new(Duration::MAX);
         b.iter(|| {
             queue.refresh_and_push_back(black_box(10));
+            black_box(queue.pop_front());
         });
     });
 
