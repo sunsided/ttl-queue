@@ -13,6 +13,7 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - docs.rs builds with all features, so `TokioClock` is documented there.
+- CI checks formatting, clippy and the minimum supported Rust version.
 
 ### Fixed
 

@@ -24,6 +24,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check formatting
+        run: cargo fmt --check
+      - name: Run clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
       - name: Build
         run: cargo build --verbose
       - name: Run tests
@@ -32,6 +36,11 @@ jobs:
         run: cargo test --doc --verbose
       - name: Run tests with tokio
         run: cargo test --no-default-features --features tokio --verbose
+      # Keep the version in sync with rust-version in Cargo.toml.
+      - name: Check minimum supported Rust version
+        run: |
+          rustup toolchain install 1.88 --profile minimal
+          cargo +1.88 check --all-features
 
   kani:
     runs-on: ubuntu-latest
